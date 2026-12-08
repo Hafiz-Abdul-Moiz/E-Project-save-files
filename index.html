@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumen — an interactive science biography archive with eight remarkable lives, concept explainers and a science playground.">
+  <title>Lumen — Science Biography Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('lumen-html-theme')||'light'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner page-width">
+      <a class="brand" href="#top" aria-label="Lumen home"><span class="brand-mark">◉</span><span class="brand-copy"><strong>Lumen</strong><small>A science biography archive</small></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="#stories">The collection</a><a href="#biography">Biographies</a><a href="#concepts">Concept lab</a><a href="#playground">Playground</a><a href="#about">About</a></nav>
+      <div class="header-actions">
+        <div class="visitor-pill" title="Visitors stored in this browser"><span>👁</span><strong id="visitor-count">1</strong><small>reader</small></div>
+        <button class="icon-button" id="search-open" aria-label="Search biographies">⌕</button>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle colour theme">☾</button>
+        <button class="icon-button mobile-menu-button" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><a href="#stories">The collection</a><a href="#biography">Biographies</a><a href="#concepts">Concept lab</a><a href="#playground">Playground</a><a href="#about">About</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-glow"></div>
+      <div class="page-width hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge">✦ A digital biography collection</span>
+          <h1>Extraordinary lives.<br><em>Lasting ideas.</em></h1>
+          <p>Explore eight remarkable scientists and pioneers through deep stories, interactive concept explainers and hands-on simulations.</p>
+          <div class="hero-buttons"><a class="button button-primary" href="#stories">Explore the collection <span>↓</span></a><a class="button button-text" href="#about">Why this project? <span>↗</span></a></div>
+          <div class="hero-meta"><div class="tiny-avatars" id="hero-avatars"></div><span><strong>8 remarkable lives</strong> · 4 Nobel laureates · 4 pioneers</span></div>
+        </div>
+        <div class="hero-collage" id="hero-collage" aria-label="Featured biographies"></div>
+      </div>
+      <div class="hero-bottom page-width"><span>Scroll to discover</span><span class="scroll-line"></span><span>A collection of remarkable lives</span></div>
+    </section>
+
+    <div class="marquee-strip" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
+    <section class="archive-stats" aria-label="Collection statistics"><div class="page-width"><div><strong>8</strong><span>remarkable lives</span></div><div><strong>5</strong><span>Nobel Prizes</span></div><div><strong>12</strong><span>archival images</span></div><div><strong>300+</strong><span>years of ideas</span></div></div></section>
+
+    <section class="stories-section section-space" id="stories">
+      <div class="page-width">
+        <div class="section-top reveal"><div class="section-heading"><span class="eyebrow"><span></span>Meet the minds</span><h2>Eight lives.<br><em>Infinite ways to wonder.</em></h2><p>Four Nobel laureates and four pioneering thinkers, brought together in one calm and interactive archive.</p></div><div class="collection-note"><span>THE COLLECTION</span><strong>01 — 08</strong><small>Physics · Chemistry · Computing · Biology</small></div></div>
+        <div class="story-filter-bar"><div class="story-filters" role="group" aria-label="Filter collection"><button class="active" data-filter="all">All stories <span>8</span></button><button data-filter="Nobel Laureates">Nobel laureates <span>4</span></button><button data-filter="Pioneer Collection">Pioneers <span>4</span></button><button id="saved-filter">Saved <span id="saved-count">0</span></button></div><small>☆ Save stories to build your personal reading list.</small></div>
+        <div class="scientist-grid" id="scientist-grid"></div>
+      </div>
+    </section>
+
+    <section class="biography-section section-space" id="biography">
+      <div class="page-width">
+        <div class="profile-hero" id="profile-hero"></div>
+        <div class="profile-tabs-wrap"><div class="profile-tabs" role="tablist" aria-label="Biography sections"><button class="active" role="tab" data-tab="story">Life story</button><button role="tab" data-tab="journey">Journey</button><button role="tab" data-tab="research">Research</button><button role="tab" data-tab="honours">Honours</button><button role="tab" data-tab="gallery">Gallery</button><button role="tab" data-tab="books">Reading</button></div><span class="profile-switcher-label">Now reading <strong id="now-reading">Abdus Salam</strong></span></div>
+        <div class="profile-content" id="profile-content" role="tabpanel"></div>
+        <div class="legacy-references"><div class="legacy-card" id="legacy-card"></div><div class="references-card" id="references-card"></div></div>
+      </div>
+    </section>
+
+    <section class="concept-section section-space" id="concepts">
+      <div class="page-width">
+        <div class="section-top reveal"><div class="section-heading"><span class="eyebrow"><span></span>The concept lab</span><h2>Big ideas.<br><em>Made beautifully clear.</em></h2><p>Open a concept to explore the thinking behind the discoveries.</p></div><div class="lab-badge">⚗ <span>4 interactive<br><strong>idea explainers</strong></span></div></div>
+        <div class="concept-grid">
+          <button class="concept-card reveal" data-concept="electroweak"><span class="concept-card-number">01</span><small>Fundamental forces</small><h3>Electroweak unification</h3><p>What if electromagnetism and the weak force were two faces of the same interaction?</p><span class="concept-formula">SU(2) × U(1)</span><span class="concept-open">Open the idea ↗</span></button>
+          <button class="concept-card reveal" data-concept="qed"><span class="concept-card-number">02</span><small>Quantum physics</small><h3>Quantum electrodynamics</h3><p>How can a particle take every possible path — and why does that help?</p><span class="concept-formula">α ≈ 1/137</span><span class="concept-open">Open the idea ↗</span></button>
+          <button class="concept-card reveal" data-concept="relativity"><span class="concept-card-number">03</span><small>Space and gravity</small><h3>Space, time and relativity</h3><p>What if space and time are flexible, and matter can curve them?</p><span class="concept-formula">E = mc²</span><span class="concept-open">Open the idea ↗</span></button>
+          <button class="concept-card reveal" data-concept="radioactivity"><span class="concept-card-number">04</span><small>Atoms and matter</small><h3>Radioactivity</h3><p>How can an atom change its identity — and how did Curie measure it?</p><span class="concept-formula">N(t) = N₀e⁻λt</span><span class="concept-open">Open the idea ↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="playground-section section-space" id="playground">
+      <div class="page-width"><div class="playground-shell reveal"><div class="playground-copy"><span class="eyebrow light"><span></span>The science playground</span><h2>Don’t just read it.<br><em>Experiment with it.</em></h2><p>Use the controls to change the waves and watch interference happen in real time.</p><div class="playground-note"><strong>When waves meet</strong><span>A simplified educational model of wave superposition.</span></div></div><div class="playground-stage"><div class="lab-simulation"><canvas id="wave-canvas" aria-label="Interactive wave interference simulation"></canvas><div class="simulation-controls"><label>Amplitude <input id="amplitude" type="range" min="10" max="75" value="46"><span id="amplitude-value">46</span></label><label>Frequency <input id="frequency" type="range" min="0.8" max="4" step="0.1" value="2.2"><span id="frequency-value">2.2</span></label><label>Phase <input id="phase" type="range" min="0" max="180" value="70"><span id="phase-value">70°</span></label><label>Speed <input id="speed" type="range" min="0.2" max="2.5" step="0.1" value="1"><span id="speed-value">1.0×</span></label></div><p class="lab-insight"><strong>Try this:</strong> set phase to 0° for amplification, then 180° for cancellation.</p></div></div></div></div>
+    </section>
+
+    <section class="about-section section-space" id="about">
+      <div class="page-width"><div class="about-grid"><div class="reveal"><div class="section-heading"><span class="eyebrow"><span></span>The idea behind Lumen</span><h2>Not just what they achieved.<br><em>Who they were.</em></h2></div><p class="large-copy">A biography is more than dates and awards. It is the story of curiosity meeting resistance.</p><p>Lumen brings remarkable science biographies into one calm, accessible and interactive reading experience. Preferences, saved stories, quiz results and reflections are stored locally in your browser.</p><a class="button button-primary" href="#stories">Explore the collection →</a></div><div class="values-grid reveal"><article><span>▤</span><h3>Depth without noise</h3><p>Complete stories, clear language and authoritative references.</p></article><article><span>◉</span><h3>Designed to explore</h3><p>Tabs, search, saved stories and keyboard-friendly dialogs.</p></article><article><span>☼</span><h3>Comfort in every mode</h3><p>Warm light and gentle dark themes with saved preference.</p></article><article><span>⌘</span><h3>Knowledge for everyone</h3><p>Responsive, semantic and accessible across modern browsers.</p></article></div></div></div>
+    </section>
+
+    <section class="interactive-section section-space" id="reflections">
+      <div class="page-width"><div class="quiz-banner reveal"><div class="quiz-orbit">?</div><div><span class="eyebrow light"><span></span>A little curiosity test</span><h2>How well do you know<br>these remarkable lives?</h2><p>Four quick questions. Your result is stored in this browser.</p></div><div class="quiz-banner-action"><button class="button button-cream" id="quiz-open">Start the challenge →</button><small id="quiz-stats">Be the first to try it</small></div></div><div class="reflections-grid"><div class="reflection-form-card reveal"><div class="content-kicker">✎ The visitor book</div><h3>What inspired you?</h3><p>Leave a thoughtful reflection. It will be saved in this browser.</p><form id="reflection-form"><label for="reflection-name">Your name</label><input id="reflection-name" minlength="2" maxlength="60" required placeholder="e.g. Ayesha"><label for="reflection-message">Your reflection</label><textarea id="reflection-message" minlength="8" maxlength="500" rows="4" required placeholder="A thought, a lesson, or a favourite discovery…"></textarea><div class="form-footer"><small id="reflection-length">0/500</small><button class="button button-primary" type="submit">Add to visitor book →</button></div><p class="form-message" id="reflection-message-status"></p></form></div><div class="reflection-list-card reveal"><div class="reflection-list-head"><div><span class="eyebrow"><span></span>Shared thoughts</span><h3>From the visitor book</h3></div><span class="reflection-count" id="reflection-count">0</span></div><div id="reflection-list"></div></div></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="page-width footer-main"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">◉</span><span class="brand-copy"><strong>Lumen</strong><small>A science biography archive</small></span></a><p>An independent educational archive celebrating the lives, ideas and courage of people who changed science.</p><span class="footer-status">● Made for curious minds</span></div><div class="footer-links"><h4>Explore</h4><a href="#stories">The collection</a><a href="#biography">Biographies</a><a href="#concepts">Concept lab</a><a href="#playground">Playground</a><a href="#reflections">Visitor book</a></div><div class="footer-links"><h4>Project</h4><a href="#about">About Lumen</a><a href="#concepts">Concept lab</a><a href="#playground">Playground</a><a href="#top">Back to top</a></div><div class="footer-sitemap"><h4>Biography sitemap</h4><div id="footer-sitemap"></div></div></div><div class="page-width footer-bottom"><span>© 2026 Lumen. Created for learning, not commercial use.</span><span>Historical images belong to their credited archives.</span></div></footer>
+
+  <div class="status-ticker"><div class="status-track" id="status-track"></div><button class="status-top" id="back-top">↑ Top</button></div>
+
+  <div class="modal-backdrop" id="search-modal" hidden><div class="modal-panel search-modal" role="dialog" aria-modal="true" aria-label="Search biographies"><button class="modal-close icon-button" data-close="search-modal" aria-label="Close search">×</button><div class="search-modal-head"><span class="eyebrow"><span></span>Search the archive</span><h2>Who would you like to meet?</h2></div><div class="search-input-wrap"><span>⌕</span><input id="search-input" placeholder="Try “Nobel”, “radioactivity” or “physics”…" aria-label="Search scientists"><kbd>ESC</kbd></div><div class="search-results" id="search-results"></div></div></div>
+
+  <div class="modal-backdrop" id="gallery-modal" hidden><div class="modal-panel gallery-modal" role="dialog" aria-modal="true" aria-label="Historical image viewer"><button class="modal-close icon-button" data-close="gallery-modal" aria-label="Close gallery">×</button><div class="gallery-modal-image"><img id="gallery-image" alt=""><button class="gallery-nav prev" id="gallery-prev" aria-label="Previous image">‹</button><button class="gallery-nav next" id="gallery-next" aria-label="Next image">›</button></div><div class="gallery-modal-caption"><div><small id="gallery-index"></small><h3 id="gallery-title"></h3><p id="gallery-caption"></p></div><span>▧</span></div></div></div>
+
+  <div class="modal-backdrop" id="concept-modal" hidden><div class="modal-panel concept-modal" role="dialog" aria-modal="true" aria-label="Science concept explainer"><button class="modal-close icon-button" data-close="concept-modal" aria-label="Close concept">×</button><div id="concept-content"></div></div></div>
+
+  <div class="modal-backdrop" id="quiz-modal" hidden><div class="modal-panel quiz-modal" role="dialog" aria-modal="true" aria-label="Biography quiz"><button class="modal-close icon-button" data-close="quiz-modal" aria-label="Close quiz">×</button><div id="quiz-content"></div></div></div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
