@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legends of Science - E-Project Biography Portal</title>
+  <meta name="description" content="Biography portal of four Nobel laureates. Works even when opened directly (double-click), no server needed.">
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- our css file (same folder) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ===== navbar ===== -->
+  <header class="topnav" id="navbar">
+    <div class="wrap navrow">
+      <a class="brand" href="#top">
+        <span class="logo">&#9883;</span>
+        <span><b>Legends of Science</b><small>E-Project &bull; Biography Portal</small></span>
+      </a>
+
+      <nav class="links" id="menu">
+        <a href="#top" class="on">Home</a>
+        <span class="dd" id="dd">
+          <button type="button" id="ddBtn">Legends &#9662;</button>
+          <span class="ddpanel" id="ddPanel"></span>
+        </span>
+        <a href="#legends">All Biographies</a>
+        <a href="#quiz">Knowledge Quiz</a>
+        <a href="#about">About Us</a>
+        <a href="#sitemap">Sitemap</a>
+      </nav>
+
+      <span class="tools">
+        <span class="visitors" title="visitor count (saved in browser)">&#128065; <b id="visitors">...</b></span>
+        <button class="roundbtn" id="themeBtn" title="light / dark theme">&#127769;</button>
+        <button class="roundbtn burger" id="burger" title="menu">&#9776;</button>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== hero ===== -->
+    <section class="hero">
+      <!-- hero background image (online link) -->
+      <img class="heroimg" src="images/hero-bg.jpg" alt="Scientific discovery background">
+      <div class="herofade"></div>
+      <div class="wrap heroin">
+        <span class="tag">&#9883; E-Project &bull; </span>
+        <h1>Legends of <em>Science</em></h1>
+        <p>Biography portal of four Nobel laureates - <b>Abdus Salam</b>, <b>Richard Feynman</b>,
+           <b>Albert Einstein</b> and <b>Marie Curie</b>. Detailed, factual, and fully interactive.</p>
+        <a class="btn solid" href="#legends">Explore the 4 Legends &darr;</a>
+        <a class="btn line" href="#sitemap">Sitemap</a>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>Legends</span></div>
+          <div class="stat"><b>5</b><span>Nobel Prizes</span></div>
+          <div class="stat"><b>10+</b><span>Sections each</span></div>
+          <div class="stat"><b>2</b><span>Light / Dark</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- scrolling names strip -->
+    <div class="strip"><div class="striptrack" id="strip"></div></div>
+
+    <!-- ===== biographies are rendered here by script.js ===== -->
+    <div id="legends"></div>
+    <div id="quiz"></div>
+    <div id="about"></div>
+    <div class="errbox" id="errBox" style="display:none"></div>
+  </main>
+
+  <!-- ===== footer + sitemap ===== -->
+  <footer id="sitemap">
+    <div class="wrap fgrid">
+      <div>
+        <h4>Legends of Science</h4>
+        <p>Single-page biography portal in <b>HTML5 + CSS + JavaScript</b>
+           (jQuery + Bootstrap 5 from CDN). All biography content is embedded in
+           <b>script.js</b>; images load from direct online links.</p>
+      </div>
+      <div>
+        <h4>Sitemap</h4>
+        <a href="#top">Home</a>
+        <a href="#legends">All Biographies</a>
+        <a href="#quiz">Knowledge Quiz</a>
+        <a href="#about">About Us</a>
+        <a href="#sitemap">Sitemap</a>
+      </div>
+      <div>
+        <h4>Legends</h4>
+        <span id="footLegends"></span>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <a href="#legends">Biography</a>
+        <a href="#legends">Education &amp; Career</a>
+        <a href="#legends">Research / Nobel work</a>
+        <a href="#legends">Awards</a>
+        <a href="#legends">Works &amp; Books</a>
+        <a href="#legends">Gallery &bull; References</a>
+        <h4 class="mt">Team of 4</h4>
+        <span id="footTeam"></span>
+      </div>
+    </div>
+    <div class="fbot">
+      &copy; 2026 Legends of Science - E-Project (Biography) &bull; Team of 4 &bull;
+      <button class="roundbtn noprint" id="printBtn" title="print / save pdf" style="width:30px;height:30px;font-size:13px">&#128424;</button>
+    </div>
+  </footer>
+
+  <button id="toTop" title="back to top">&uarr;</button>
+
+  <!-- bottom ticker: date, time, location -->
+  <div class="ticker"><div class="tickertrack" id="tickerTrack"></div></div>
+
+  <!-- ===== gallery lightbox (Bootstrap 5 modal) ===== -->
+  <div class="modal fade" id="galModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content galbox">
+        <div class="modal-body p-2 pos">
+          <img id="galImg" class="galimg" alt="">
+          <button type="button" class="galnav gprev" id="galPrev">&lsaquo;</button>
+          <button type="button" class="galnav gnext" id="galNext">&rsaquo;</button>
+          <button type="button" class="btn-close gclose" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-footer galcap" id="galCap"></div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="quizModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content quizbox">
+          <div class="quiz-head">
+            <div>
+              <small>Science Knowledge Check</small>
+              <h3 id="quizTitle">Legend Quiz</h3>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="quiz-progress"><span id="quizProgress"></span></div>
+          <div class="quiz-body">
+            <p class="quiz-count" id="quizCount"></p>
+            <h4 id="quizQuestion"></h4>
+            <div id="quizOptions" class="quiz-options"></div>
+          </div>
+          <div class="quiz-foot">
+            <button type="button" class="btn line" id="quizClose" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn solid" id="quizNext" disabled>Next Question</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery 4.1.0 (CDN) -->
+  <script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+  <!-- Bootstrap 5 JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <!-- only JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
